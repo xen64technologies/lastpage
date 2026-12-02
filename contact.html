@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact LastPage — Email, WhatsApp, Instagram</title>
+<meta name="description" content="Contact LastPage for order help, delivery issues or questions about our ebooks. Email, WhatsApp and Instagram.">
+<meta name="author" content="LastPage">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index, follow">
+<!-- Open Graph / social sharing. After deploying, you can replace the relative image
+     path with your full site URL (e.g. https://your-site.netlify.app/assets/og-image.png). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LastPage">
+<meta property="og:title" content="Contact LastPage — Email, WhatsApp, Instagram">
+<meta property="og:description" content="Contact LastPage for order help, delivery issues or questions about our ebooks. Email, WhatsApp and Instagram.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact LastPage — Email, WhatsApp, Instagram">
+<meta name="twitter:description" content="Contact LastPage for order help, delivery issues or questions about our ebooks. Email, WhatsApp and Instagram.">
+<meta name="twitter:image" content="assets/og-image.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"></noscript>
+<script>document.documentElement.className+=' js';</script>
+
+<style>
+/* ===== LastPage design tokens (brand colours sampled from assets/logo) ===== */
+:root{
+  --white:#FFFFFF; --ink:#0B0D12; --ink-2:#1B1F2A; --muted:#566074; --line:#E5E9F2;
+  --blue:#007AFE;        /* brand blue from the logo (decorative, large text) */
+  --blue-600:#0062D6;    /* accessible blue for text & buttons (AA on white) */
+  --blue-700:#0050B0; --soft:#EAF2FF; --bg:#F6F8FC;
+  --radius:18px; --radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(11,13,18,.05),0 2px 8px rgba(11,13,18,.04);
+  --shadow:0 2px 6px rgba(11,13,18,.04),0 12px 32px rgba(11,13,18,.07);
+  --shadow-lg:0 4px 10px rgba(11,13,18,.05),0 30px 60px rgba(11,13,18,.12);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font-h:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font-b);font-size:16.5px;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-h);line-height:1.12;letter-spacing:-.025em;margin:0 0 .5em;font-weight:700;color:var(--ink)}
+h1{font-size:clamp(2.3rem,5.6vw,4.1rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.75rem,3.4vw,2.6rem)}
+h3{font-size:1.2rem;letter-spacing:-.015em}
+p{margin:0 0 1em}
+a{color:var(--blue-600);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--blue-700)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+::selection{background:var(--soft);color:var(--ink)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:999;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px;color:#fff}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.narrow{max-width:780px}
+.section{padding:clamp(72px,10vw,120px) 0}
+.section-tight{padding:clamp(48px,7vw,80px) 0}
+.bg-soft{background:var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600);margin-bottom:14px}
+.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:620px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.section-head{max-width:680px;margin-bottom:48px}
+.section-head.center{margin-left:auto;margin-right:auto}
+.ic{width:22px;height:22px;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 1rem/1.2 var(--font-b);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn .ic{width:18px;height:18px;transition:transform .2s var(--ease)}
+.btn:hover .ic{transform:translateX(3px)}
+.btn-primary{background:var(--blue-600);color:#fff;box-shadow:0 1px 2px rgba(0,98,214,.25),0 8px 22px rgba(0,98,214,.25)}
+.btn-primary:hover{background:var(--blue-700);color:#fff;transform:translateY(-1px);box-shadow:0 2px 4px rgba(0,98,214,.25),0 12px 28px rgba(0,98,214,.3)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:#cfd6e4;transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2);color:#fff;transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{color:var(--ink);transform:translateY(-1px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.btn-sm{min-height:40px;padding:8px 18px;font-size:.92rem}
+.btn-block{width:100%}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+.site-header.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 12px rgba(11,13,18,.04)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{height:24px;width:auto}
+.brand-word{font:700 1.22rem/1 var(--font-h);letter-spacing:-.02em;font-style:italic}
+.brand-word span{color:var(--blue)}
+.brand:hover{color:var(--ink)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:8px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;transition:background-color .2s,color .2s}
+.nav-links a:hover{background:var(--bg);color:var(--ink)}
+.nav-links a[aria-current="page"]{color:var(--blue-600);background:var(--soft)}
+.nav-links .nav-cta{margin-left:8px}
+.nav-links .nav-cta a{color:#fff;background:var(--blue-600);padding:8px 18px}
+.nav-links .nav-cta a:hover{background:var(--blue-700);color:#fff}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;position:relative}
+.nav-toggle .bars,.nav-toggle .bars::before,.nav-toggle .bars::after{position:absolute;left:50%;width:18px;height:2px;margin-left:-9px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s;content:""}
+.nav-toggle .bars{top:50%;margin-top:-1px}
+.nav-toggle .bars::before{top:-6px;left:0;margin:0}
+.nav-toggle .bars::after{top:6px;left:0;margin:0}
+.site-header.open .nav-toggle .bars{background:transparent}
+.site-header.open .nav-toggle .bars::before{transform:translateY(6px) rotate(45deg)}
+.site-header.open .nav-toggle .bars::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav-links{position:absolute;left:12px;right:12px;top:74px;flex-direction:column;align-items:stretch;gap:2px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s var(--ease),visibility .2s}
+  .site-header.open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:12px 14px;font-size:1rem}
+  .nav-links .nav-cta{margin:6px 0 0}
+  .nav-links .nav-cta a{text-align:center}
+}
+
+/* cards & grids */
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#dde3ee}
+.card h3{margin-bottom:.4em}
+.card p{color:var(--muted);margin:0;font-size:.97rem}
+.icon-badge{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--blue-600);margin-bottom:18px}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font:600 1.07rem/1.4 var(--font-h);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0D12' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s var(--ease),background-color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--soft)}
+.faq summary:hover{color:var(--blue-600)}
+.faq .answer{padding:0 4px 22px;color:var(--muted);max-width:680px}
+.faq .answer p:last-child{margin:0}
+.faq details[open] .answer{animation:faqIn .3s var(--ease)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* CTA banner */
+.cta-banner{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:28px;padding:clamp(40px,7vw,72px);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-banner::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-260px;background:radial-gradient(closest-side,rgba(0,122,254,.45),transparent);pointer-events:none}
+.cta-banner::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:38%;background:linear-gradient(90deg,var(--blue),transparent)}
+.cta-banner h2{color:#fff;margin-bottom:.3em;max-width:560px}
+.cta-banner p{color:#AEB6C6;margin:0;max-width:520px}
+.cta-banner > *{position:relative}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);background:var(--bg);padding:64px 0 28px;font-size:.95rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:32px}
+.footer-grid ul{list-style:none;margin:0;padding:0}
+.footer-grid li{margin:0 0 10px}
+.footer-grid a{color:var(--muted);text-decoration:none}
+.footer-grid a:hover{color:var(--ink);text-decoration:underline}
+.footer-h{font:600 .78rem/1 var(--font-b);text-transform:uppercase;letter-spacing:.09em;color:var(--ink);margin:6px 0 18px}
+.footer-brand p{margin:14px 0 0;color:var(--muted);max-width:300px}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.footer-bottom p{margin:0}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+
+/* page hero (inner pages) */
+.page-hero{padding:clamp(56px,8vw,96px) 0 clamp(32px,5vw,56px);background:linear-gradient(180deg,var(--bg),#fff)}
+.page-hero .lead{margin-bottom:0}
+
+/* policy documents */
+.policy-nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.policy-nav a{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:500}
+.policy-nav a:hover{border-color:#cfd6e4}
+.policy-nav a[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.updated{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);margin-top:18px}
+.updated .ic{width:16px;height:16px}
+.doc{padding-bottom:clamp(64px,9vw,110px)}
+.doc h2{font-size:1.35rem;margin:2.2em 0 .6em;letter-spacing:-.015em}
+.doc h2:first-child{margin-top:0}
+.doc p,.doc li{color:#2D3443}
+.doc ul,.doc ol{padding-left:1.25em;margin:0 0 1.2em}
+.doc li{margin:.35em 0}
+.doc .note{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:18px 20px;margin:1.5em 0}
+.doc .note p:last-child{margin:0}
+.doc dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0 0 1.2em}
+.doc dt{font-weight:600}
+.doc dd{margin:0;color:#2D3443}
+@media (max-width:520px){.doc dl{grid-template-columns:1fr;gap:2px}.doc dd{margin-bottom:10px}}
+
+/* scroll reveal — only hides content when JS is running */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:520px){
+  .container{padding:0 20px}
+  body{font-size:16px}
+  .card{padding:22px}
+  .btn{white-space:normal;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .reveal{transform:none}
+}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.c-card{display:flex;gap:18px;align-items:flex-start;text-decoration:none;color:var(--ink)}.c-card .icon-badge{margin:0}.c-card h2{font-size:1.05rem;margin:2px 0 4px}.c-card p{margin:0;word-break:break-word}.c-card span.v{color:var(--blue-600);font-weight:500}a.c-card:hover{color:var(--ink)}.form{display:grid;gap:16px}.field{display:grid;gap:6px}.field label{font-weight:600;font-size:.92rem}.field input,.field textarea{font:inherit;padding:12px 14px;border:1px solid #d6dce8;border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s;width:100%}.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,122,254,.15)}.field textarea{min-height:140px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}@media (max-width:860px){.cols{grid-template-columns:1fr}}@media (max-width:620px){.contact-grid,.two{grid-template-columns:1fr}}</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="LastPage — home">
+      <img src="assets/mark.png" alt="" width="45" height="24">
+      <span class="brand-word">Last<span>Page</span></span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu"><span class="sr-only">Open menu</span><span class="bars" aria-hidden="true"></span></button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-cta"><a href="books.html">Browse books</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="container narrow">
+    <span class="eyebrow">Contact</span>
+    <h1>We’re here to help.</h1>
+    <p class="lead">Questions before buying, a delivery that hasn’t arrived, or a file that won’t open — reach out and we’ll sort it. We aim to reply within 24 hours on working days.</p>
+
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="cols">
+      <div class="contact-grid">
+        <a class="card c-card reveal" data-href="email" href="mailto:lastpageebooks@gmail.com"><span class="icon-badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><h2>Email</h2><p><span class="v" data-cfg="email">lastpageebooks@gmail.com</span></p></div></a>
+        <a class="card c-card reveal" style="--d:.05s" data-href="whatsapp" href="https://wa.me/919363555927" target="_blank" rel="noopener"><span class="icon-badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/><path d="M9 10.5c0 2.5 2 4.5 4.5 4.5"/></svg></span><div><h2>WhatsApp</h2><p><span class="v" data-cfg="phone">+91 93635 55927</span></p></div></a>
+        <a class="card c-card reveal" style="--d:.1s" data-href="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="icon-badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></span><div><h2>Instagram</h2><p><span class="v" data-cfg="instagram">@yourhandle</span></p></div></a>
+        <div class="card c-card reveal" style="--d:.15s"><span class="icon-badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h2>Address</h2><p data-cfg="address">Erode, Tamil Nadu, India</p></div></div>
+        <div class="card c-card reveal" style="--d:.2s;grid-column:1/-1"><span class="icon-badge"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></span><div><h2>Phone</h2><p><a data-href="phone" data-cfg="phone" href="tel:+919363555927">+91 93635 55927</a> · Owner: <span data-cfg="owner">Tamilselvan</span></p></div></div>
+      </div>
+      <div class="card reveal" style="--d:.1s">
+        <h2 style="font-size:1.4rem">Send a message</h2>
+        <p class="muted small">Writing about an order? Include the Razorpay payment ID from your receipt so we can find it quickly.</p>
+        <form class="form" id="contact-form">
+          <div class="two">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="f-order">Payment / order ID <span class="muted">(optional)</span></label><input id="f-order" name="order" placeholder="pay_…"></div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+          <button class="btn btn-primary" type="submit">Send message <svg class="ic " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="small muted" id="form-note" role="status" style="margin:0">This opens your email app with the message filled in.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="LastPage — home">
+        <img src="assets/mark.png" alt="" width="45" height="24" loading="lazy">
+        <span class="brand-word">Last<span>Page</span></span>
+      </a>
+      <p>The last reference you'll ever need. Clear, complete ebooks across topics, with honest prices.</p>
+      <p class="small">Run by <span data-cfg="owner">Tamilselvan</span> · <span data-cfg="address">Erode, Tamil Nadu, India</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">Store</h2>
+      <ul>
+        <li><a href="books.html">All books</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="index.html#how">How it works</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Company</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a data-href="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Policies</h2>
+      <ul>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="refund.html">Cancellation &amp; Refund</a></li>
+        <li><a href="shipping.html">Shipping &amp; Delivery</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span data-year>2026</span> LastPage. All rights reserved.</p>
+    <p>Prices in INR · Payments processed securely by Razorpay</p>
+  </div>
+</footer>
+<script>
+/* =====================================================================
+   CONFIG — your store details. EDIT HERE.
+   This same block appears at the top of the script on EVERY page
+   (index, books, product, about, contact, pricing, terms, privacy,
+   refund, shipping). Keep the values IDENTICAL on all 10 pages — the easiest way
+   is your editor's "Find & Replace in files".
+   ===================================================================== */
+var CONFIG = {
+  owner: "Tamilselvan",                  // Business owner's name (shown on About, Contact & policies)
+  email: "lastpageebooks@gmail.com",       // Support email — customers & Razorpay will use this
+  phone: "+91 93635 55927",              // Phone / WhatsApp number WITH country code (+91 ...)
+  instagram: "yourhandle",               // Instagram username only, without the @
+  address: "Erode, Tamil Nadu, India"   // Business address shown on Contact & policy pages
+};
+/* Books, prices, covers and each book's Razorpay button ID are in products.js */
+/* ===================== end of CONFIG — no edits needed below ===================== */
+
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* 1. Fill CONFIG values into the page */
+  var digits = String(CONFIG.phone || '').replace(/\D/g, '');
+  var ig = String(CONFIG.instagram || '').replace(/^@/, '').trim();
+  var text = { owner: CONFIG.owner, email: CONFIG.email, phone: CONFIG.phone, address: CONFIG.address, instagram: '@' + ig };
+  var href = {
+    email: 'mailto:' + CONFIG.email,
+    phone: 'tel:+' + digits,
+    whatsapp: 'https://wa.me/' + digits,
+    instagram: 'https://www.instagram.com/' + encodeURIComponent(ig) + '/'
+  };
+  function fill(ctx) {
+    $$('[data-cfg]', ctx).forEach(function (el) { var v = text[el.getAttribute('data-cfg')]; if (v) el.textContent = v; });
+    $$('[data-href]', ctx).forEach(function (el) { var v = href[el.getAttribute('data-href')]; if (v) el.setAttribute('href', v); });
+  }
+  fill();
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* 2. Navigation: current page, mobile menu, header shadow */
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page.indexOf('.') === -1) page += '.html';
+  if (page === 'product.html') page = 'books.html';
+  $$('.nav-links a, .policy-nav a').forEach(function (a) {
+    if ((a.getAttribute('href') || '').toLowerCase() === page) a.setAttribute('aria-current', 'page');
+  });
+  var header = document.getElementById('site-header');
+  var toggle = header && header.querySelector('.nav-toggle');
+  function setMenu(open) {
+    header.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+    $$('.nav-links a', header).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+    document.addEventListener('click', function (e) { if (header.classList.contains('open') && !header.contains(e.target)) setMenu(false); });
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { if (header) header.classList.toggle('scrolled', window.scrollY > 8); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* 3. Scroll reveal + stat counters (wait for the splash on the home page) */
+  function reveal() {
+    var els = $$('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  function counters() {
+    var els = $$('[data-count]');
+    function run(el) {
+      var end = parseFloat(el.getAttribute('data-count')), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+      if (reduce) { el.textContent = pre + end + suf; return; }
+      var t0 = null, dur = 1100;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = pre + Math.round(end * e) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(run); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.5 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  var booted = false;
+  function boot() { if (booted) return; booted = true; reveal(); counters(); }
+  if (root.classList.contains('splash')) {
+    document.addEventListener('lp:splashdone', boot);
+    setTimeout(boot, 4500); // safety net
+  } else boot();
+
+  /* 4. 3D book tilts with the mouse (desktop only) */
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  $$('[data-tilt]').forEach(function (stage) {
+    if (reduce || !fine) return;
+    var book = stage.querySelector('.book'), area = stage.closest('section') || stage, raf = 0;
+    area.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = stage.getBoundingClientRect();
+        var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width)));
+        var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height)));
+        book.classList.add('tracking');
+        book.style.setProperty('--ry', (-26 + dx * 16).toFixed(2) + 'deg');
+        book.style.setProperty('--rx', (-6 - dy * 9).toFixed(2) + 'deg');
+        book.style.setProperty('--gx', (dx * 30).toFixed(1) + '%');
+      });
+    });
+    area.addEventListener('pointerleave', function () {
+      book.classList.remove('tracking');
+      book.style.removeProperty('--ry'); book.style.removeProperty('--rx'); book.style.removeProperty('--gx');
+    });
+  });
+
+  window.LastPage = { fill: fill, reduce: reduce };
+})();
+
+/* ---------- Contact form: opens the visitor's email app (no server needed) ---------- */
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = f.elements.name.value.trim(), from = f.elements.email.value.trim();
+    var order = f.elements.order.value.trim(), msg = f.elements.message.value.trim();
+    var subject = 'LastPage enquiry from ' + name;
+    var body = msg + '\n\n—\nName: ' + name + '\nEmail: ' + from + (order ? '\nPayment / order ID: ' + order : '');
+    window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.getElementById('form-note').textContent = 'Opening your email app… If nothing happens, email us directly at ' + CONFIG.email + '.';
+  });
+})();
+</script>
+</body>
+</html>
