@@ -285,27 +285,32 @@
     }
 
     /* sticky buy bar (mobile) */
+    var bid = String(p.razorpayButtonId || '').trim();
     if (!soon(p)) {
       h += '<div class="buy-bar" id="buy-bar"><div class="t"><b>' + inr(p.price) + '</b>' + esc(p.shortTitle || p.title) + '</div>' +
-        '<a class="btn btn-primary btn-sm" href="#buy">Buy ' + inr(p.price) + '</a></div>';
+        (bid ? '<div class="bar-rzp" id="bar-rzp"></div>' : '<a class="btn btn-primary btn-sm" href="#buy">Buy ' + inr(p.price) + '</a>') + '</div>';
     }
     root.innerHTML = h;
 
-    /* Razorpay Payment Button for THIS book */
+    /* Razorpay Payment Button for THIS book — in the price box and the mobile buy bar */
+    function mountRazorpay(el) {
+      var form = document.createElement('form');
+      var s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/payment-button.js';
+      s.async = true;
+      s.setAttribute('data-payment_button_id', bid);
+      form.appendChild(s);
+      el.appendChild(form);
+    }
     var slot = $('#rzp-slot');
     if (slot) {
-      var bid = String(p.razorpayButtonId || '').trim();
       if (!bid) {
         slot.innerHTML = '<div class="pay-soon" role="status"><p><strong>Payments opening soon.</strong> Follow us on Instagram to know the moment this book goes on sale.</p>' +
           '<a class="btn btn-dark btn-sm" data-href="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">' + ic('insta') + ' Follow <span data-cfg="instagram">on Instagram</span></a></div>';
       } else {
-        var form = document.createElement('form');
-        var s = document.createElement('script');
-        s.src = 'https://checkout.razorpay.com/v1/payment-button.js';
-        s.async = true;
-        s.setAttribute('data-payment_button_id', bid);
-        form.appendChild(s);
-        slot.appendChild(form);
+        mountRazorpay(slot);
+        var barSlot = $('#bar-rzp');
+        if (barSlot && window.matchMedia('(max-width: 860px)').matches) mountRazorpay(barSlot);
       }
     }
 

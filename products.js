@@ -25,7 +25,7 @@ window.LASTPAGE_PRODUCTS = [
   {
     id: "embedded-controllers-handbook",
     title: "The Embedded Controllers Handbook",
-    shortTitle: "Embedded Controllers Handbook",   // used in the small mobile buy bar (optional)
+    shortTitle: "Embedded Handbook · PDF", // used in the small mobile buy bar (optional)
     subtitle: "A Complete Technical Reference for Embedded Engineers",
     niche: "Electronics",                          // topic — the Books page filter is built from these
     author: "",                                    // optional
@@ -34,7 +34,7 @@ window.LASTPAGE_PRODUCTS = [
     format: "PDF",
     status: "available",                           // "available" or "coming-soon"
     featured: true,                                // show on the Home page
-    razorpayButtonId: "",                          // this book's Razorpay Payment Button ID, e.g. "pl_ABC123".
+    razorpayButtonId: "pl_U7ES56LFUyzCAf",                   // this book's Razorpay Payment Button ID, e.g. "pl_ABC123".
                                                    // Leave "" to show "Payments opening soon".
     cover: "",                                     // e.g. "assets/books/embedded-controllers-handbook/cover.jpg"
     coverColor: "#0B0D12",                         // auto-cover top band colour (used when cover is "")
